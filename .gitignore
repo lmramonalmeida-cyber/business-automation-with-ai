@@ -1,0 +1,18 @@
+# secrets
+.env
+.env.*
+*.pem
+*.key
+credentials*
+# installed packages and generated files
+node_modules/
+package-lock.json
+__pycache__/
+out/
+*.wav
+instagram/reel/c4.ass
+# raw job-site footage and client documents never go in this public repository
+instagram/reel/in.mp4
+instagram/reel/out.mp4
+*.pdf
+clients/

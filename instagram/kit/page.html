@@ -1,0 +1,44 @@
+<!doctype html><meta charset=utf8><style>
+*{box-sizing:border-box;margin:0}body{background:#0D0D0D;color:#F2F2F0;font-family:"DejaVu Sans",Arial,sans-serif;overflow:hidden}
+#s{position:relative;width:1080px;background:#0D0D0D}
+.logo{position:absolute;left:72px;width:290px}.n{position:absolute;right:72px;font-weight:700;font-size:30px;color:#BDBDB6}
+.r{position:absolute;left:72px;right:72px;height:3px;background:#AF8F5C}
+.k{font-weight:700;font-size:30px;letter-spacing:3px;color:#AF8F5C;margin-bottom:22px}
+.t{font-weight:700;line-height:1.17;letter-spacing:-1px}.t b{color:#AF8F5C}
+.txt{position:absolute;left:72px;right:72px}.sub{position:absolute;left:72px;right:72px;line-height:1.38}
+svg{position:absolute;left:0}.il{position:absolute;right:72px;font-size:25px;color:#BDBDB6}
+.li{display:flex;gap:28px;align-items:flex-start;line-height:1.3}.li i{flex:none;width:44px;height:44px;border:4px solid #AF8F5C;margin-top:4px;position:relative}
+.li i:after{content:"";position:absolute;left:11px;top:1px;width:12px;height:23px;border:solid #AF8F5C;border-width:0 6px 6px 0;transform:rotate(42deg)}
+</style><div id=s></div><script>
+const G='#AF8F5C',W='#F2F2F0',D='#4C4C4C',L='#BDBDB6';
+const cl=x=>Math.max(0,Math.min(1,x)),e=x=>1-Math.pow(1-cl(x),3),seg=(p,a,b)=>e((p-a)/(b-a));
+const line=(x1,y1,x2,y2,q,c,w)=>q<=0?'':`<line x1=${x1} y1=${y1} x2=${x1+(x2-x1)*q} y2=${y1+(y2-y1)*q} stroke="${c}" stroke-width=${w} stroke-linecap=round />`;
+function win(x,y,w,h){return `<rect x=${x} y=${y} width=${w} height=${h} fill="#1c1c1c" stroke="${W}" stroke-width=18 /><path d="M${x+60} ${y+h*.42}L${x+w*.42} ${y+60}M${x+60} ${y+h*.62}L${x+w*.62} ${y+60}" stroke="${D}" stroke-width=8 />`}
+const crack=(cx,cy,q,R)=>{let o='';for(let i=0;i<11;i++){const a=i*Math.PI*2/11+.2,r=R*(.7+.3*Math.sin(i*2.3)),m=r*.5,b=a+.16*(i%2?1:-1);
+ const x1=cx+Math.cos(b)*m,y1=cy+Math.sin(b)*m;o+=line(cx,cy,x1,y1,cl(q*2),W,5)+line(x1,y1,cx+Math.cos(a)*r,cy+Math.sin(a)*r,cl(q*2-1),W,4)}return o};
+// art box: 1080x620
+const ART={
+ window:p=>win(300,40,480,540),
+ tape:p=>win(300,40,480,540)+line(325,65,755,555,seg(p,.05,.3),G,34)+line(755,65,325,555,seg(p,.25,.5),G,34),
+ tapebreak:p=>{const q=seg(p,.15,.45),d=q*46;const T=[[325,65,755,65,540,310,0,-1],[755,65,755,555,540,310,1,0],[755,555,325,555,540,310,0,1],[325,555,325,65,540,310,-1,0]];
+  return `<rect x=300 y=40 width=480 height=540 fill=none stroke="${W}" stroke-width=18 />`+T.map((t,i)=>`<g transform="translate(${t[6]*d*.35} ${t[7]*d*.35}) rotate(${(i%2?1:-1)*q*7} 540 310)"><path d="M${t[0]} ${t[1]}L${t[2]} ${t[3]}L${t[4]} ${t[5]}Z" fill="#2a2a29" stroke="${W}" stroke-width=5 /><path d="M${t[0]} ${t[1]}L540 310L${t[2]} ${t[3]}" fill=none stroke="${G}" stroke-width=20 /></g>`).join('')},
+ impact:p=>{const h=seg(p,.05,.28);return win(300,40,480,540)+crack(590,260,cl((p-.26)/.25),190)+`<g transform="translate(${1060-h*430} ${130+h*105}) rotate(14)"><rect x=0 y=-24 width=300 height=48 fill="${G}"/></g>`},
+ layers:p=>{const o=1-seg(p,.55,.9),a=seg(p,0,.3),g=150*o*a+12;const S=(x,f,s)=>`<path d="M${x} 130l150 -80v440l-150 80z" fill="${f}" fill-opacity=.92 stroke="${s}" stroke-width=6 />`;
+  const lb=(x,y,t,c)=>`<text x=${x} y=${y} fill="${c}" font-size=30 font-weight=700 text-anchor=middle opacity=${cl(o*1.6-.3)*a}>${t}</text>`;
+  const c=465;return S(c-g*1.6,'#2a2a29',W)+S(c,G,G)+S(c+g*1.6,'#2a2a29',W)+lb(c-g*1.6+75,612,'GLASS',L)+lb(c+75,612,'INTERLAYER',G)+lb(c+g*1.6+75,612,'GLASS',L)},
+ roof:p=>{const N=[['DECK','#3a3a38'],['UNDERLAYMENT','#6a6a66'],['FLASHING','#AF8F5C'],['ROOF COVERING','#F2F2F0']];return N.map((n,i)=>{const q=seg(p,i*.18,i*.18+.22),y=440-i*115-(1-q)*70;return `<g opacity=${q}><path d="M110 ${y+70}l170 -90h400l-170 90z" fill="${n[1]}" stroke="#0D0D0D" stroke-width=5 /><text x=710 y=${y+36} font-size=29 font-weight=700 fill="${W}">${i+1}  ${n[0]}</text></g>`}).join('')},
+ door:p=>`<path d="M110 310H400M690 310H970" stroke="${W}" stroke-width=30 />`+line(400,310,400,40,1,G,18)+`<path d="M400 40A290 270 0 0 1 690 310" fill=none stroke="${G}" stroke-width=6 stroke-dasharray="14 10"/>`
+};
+function draw(sp,i,t,mode){const S=document.getElementById('s'),v=mode=='reel',H=v?1920:1350;S.style.height=H+'px';const c=sp.scenes[i],p=v?cl(t/(c.dur||4)):1,
+ en=v?seg(t,.0,.45):1,en2=v?seg(t,.35,.9):1,top=v?215:72;
+ const fmt=s=>s.replace(/\*(.+?)\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+ let h=`<img class=logo src="${LOGO}" style="top:${top}px"><div class=n style="top:${top+24}px">${String(i+1).padStart(2,0)} / ${String(sp.scenes.length).padStart(2,0)}</div><div class=r style="top:${top+116}px;${v?`right:${72+936*(1-cl((i+p)/sp.scenes.length))}px`:''}"></div>`;
+ if(c.cta){h+=`<div class=txt style="top:${v?560:360}px;opacity:${en}"><div class=t style="font-size:${c.size||76}px">${fmt(c.title)}</div><div style="font-size:40px;line-height:1.45;margin-top:44px;color:${L};opacity:${en2}">${fmt(c.sub||'')}</div></div>
+  <div class=txt style="top:${v?1230:1050}px;font-size:32px;line-height:1.55;opacity:${en2}"><div style="width:120px;height:6px;background:${G};margin-bottom:30px"></div><b>@capitalcoteam</b><br>General Contractor · South Florida<br>License CGC1538045</div>`}
+ else{h+=`<div class=txt style="top:${v?400:236}px;opacity:${en};transform:translateY(${(1-en)*30}px)">${c.kicker?`<div class=k>${c.kicker}</div>`:''}<div class=t style="font-size:${c.size||(v?72:c.hook?88:72)}px">${fmt(c.title)}</div></div>`;
+  if(c.num&&!v)h+=`<div style="position:absolute;right:60px;top:800px;font-size:380px;line-height:1;font-weight:700;color:#1d1c1a">${c.num}</div>`;
+  if(c.list)h+=`<div class=txt style="top:${v?760:(c.hook?760:520)}px;display:grid;gap:${v?46:(c.hook?34:66)}px;font-size:${v?42:(c.hook?42:46)}px">${c.list.map((x,j)=>`<div class=li style="opacity:${v?seg(t,.5+j*.55,.9+j*.55):1}"><i></i><span>${fmt(x)}</span></div>`).join('')}</div>`;
+  if(c.art)h+=`<svg width=1080 height=640 style="top:${v?770:500}px" viewBox="0 0 1080 640">${ART[c.art](p)}</svg><div class=il style="top:${v?1425:1146}px">Illustration</div>`;
+  if(c.sub)h+=`<div class=sub style="top:${v?(c.list?1330:1480):1196}px;font-size:${v?40:35}px;opacity:${en2}">${fmt(c.sub)}</div>`}
+ S.innerHTML=h}
+</script>

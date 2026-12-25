@@ -1,0 +1,67 @@
+{
+ "id": "CAR-0101",
+ "mode": "carousel",
+ "scenes": [
+  {
+   "kicker": "NEW YEAR, NEW PROJECT",
+   "title": "Planning a home project in *2027?* Start with these 4 steps.",
+   "list": [
+    "Write down the goal",
+    "Set the budget range",
+    "Check who you are hiring",
+    "Ask about permits first"
+   ],
+   "sub": "Save this post for later.",
+   "hook": true
+  },
+  {
+   "kicker": "STEP 1",
+   "title": "Write down the *goal*",
+   "list": [
+    "What is not working today?",
+    "What must be done now?",
+    "What can wait for a second phase?"
+   ],
+   "sub": "A clear goal makes every quote easier to compare.",
+   "num": "1"
+  },
+  {
+   "kicker": "STEP 2",
+   "title": "Set a *budget range*",
+   "list": [
+    "Decide your comfortable number",
+    "Keep a reserve for hidden conditions",
+    "Ask what is and is not included"
+   ],
+   "sub": "Compare scope first, then price.",
+   "num": "2"
+  },
+  {
+   "kicker": "STEP 3",
+   "title": "Check *who you are hiring*",
+   "list": [
+    "Look up the license on MyFloridaLicense.com",
+    "Match the name to the contract",
+    "Ask for proof of insurance"
+   ],
+   "sub": "It takes a few minutes and it is free.",
+   "num": "3"
+  },
+  {
+   "kicker": "STEP 4",
+   "title": "Ask about *permits* first",
+   "list": [
+    "Does this work need a permit?",
+    "Who will pull it?",
+    "Which inspections are expected?"
+   ],
+   "sub": "Your city or county building department has the final word.",
+   "num": "4"
+  },
+  {
+   "cta": true,
+   "title": "Ready to plan *your project?*",
+   "sub": "Send us a message and tell us what you want to change first."
+  }
+ ]
+}
